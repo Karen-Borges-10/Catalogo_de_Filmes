@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        
+    <script src="index.js" defer></script>
+    <title>Document</title>
+</head>
+<body>
+
+    <nav id="menu_lateral">
+
+        <i class="fi fi-sr-clapper-open"></i>
+
+        <div id="menu_lateral_itens">
+            <div id="inicio">
+                <i class="fi fi-ss-house-chimney"></i>
+                <a href="index.html">Início</a>
+            </div>
+            <div id="favoritos">
+                <i class="fi fi-rr-heart"></i>
+                <a href="favoritos.html">Meus Favoritos</a>
+            </div>
+            <div id="para_assistir">
+                <i class="fa-regular fa-circle-check"></i>
+                <a href="assistir.html">Para Assistir</a>
+            </div>
+            <div id="assistidos">
+                <i class="fi fi-rr-star"></i>
+                <a href="assistidos.html">Assistidos</a>
+            </div>
+            <div id="adicionar_filmes">
+                <i class="fi fi-br-plus"></i>
+                <a href="adicionar_filmes.html">Adicionar Filmes</a>
+            </div>
+            <div id="configuracoes">
+                <i class="fi fi-sr-settings"></i>
+                <a href="configuracoes.html">Configurações</a>
+            </div>
+            <div id="sair">
+                <i class="fi fi-br-exit"></i>
+                <a href="sair.html">Sair</a>
+            </div>
+        </div>
+    </nav>
+    <main id="container_principal">
+            
+        <form id="buscar">
+
+            <i class="fi fi-rr-search"></i>
+            <input type="search" id="buscar_filmes" placeholder="Buscar filmes ou por ator...">
+
+        </form>
+
+        <select id="filtro_genero">
+
+            <option value="">Todos os gêneros</option>
+
+            <option value="acao">Ação</option>
+            <option value="aventura">Aventura</option>
+            <option value="comedia">Comédia</option>
+            <option value="drama">Drama</option>
+            <option value="terror">Terror</option>
+            <option value="ficcao">Ficção científica</option>
+            <option value="romance">Romance</option>
+
+        </select>
+
+        <select id="filtro_ano">
+
+            <option value="">Todos os anos</option>
+
+        </select>
+
+
+        <div id="container_perfil">
+
+            <h2>Seu Perfil</h2>
+
+            <div id="perfil">
+
+                <div id="perfil_img">
+                    <img src="" alt="">
+                    <h4 id="nome_perfil"></h4>
+                    <p id="tempo_perfil"></p>
+                </div>
+
+                <div id="icone_favoritos">
+                    <p ><i class="fi fi-rr-heart"></i></p>
+                    <p>Favoritos</p>
+                </div>
+
+                <div id="icone_assistir_futuramente">
+                    <p ><i class="fi fi-sr-clapper-open"></i></p>
+                    <p>Para assistir</p>
+                </div>
+
+                <div id="icone_assistidos">
+                    <p ><i class="fa-regular fa-circle-check"></i></p>
+                    <p>Assistidos</p>
+                </div>
+
+            </div>
+        </div>
+
+        <h3>Catálogo de Filmes</h3>
+
+        <div id="genero_favorito">
+
+            <h4>Suas Recomendações</h4>
+            <a></a>
+            <p>Com base nos seus gêneros favoritos!</p>
+            <div id="filme_genero">
+
+            </div>
+
+        </div>
+
+        <div id="conteiner_filmes">
+            <div id="titulo_filmes">
+                <i></i>
+                <h3>Filmes assistidos</h3>
+            </div>
+            
+            <div id="filmes_assistidos">
+
+            </div>
+
+        </div>
+
+        <div id="conteiner_populares">
+            <div id="titulo_filmes">
+                <i></i>
+                <h3>Filmes populares</h3>
+            </div>
+            <div id="filmes_populares">
+
+            </div>
+
+        </div>
+
+        <div id="recomendacoes">
+            
+            <h3>Recomendações por Gênero</h3>
+
+            <div id="filmes_genero">
+
+            </div>
+            <a></a>
+        </div>
+        
+    </main>
+    
+</body>
+</html>
