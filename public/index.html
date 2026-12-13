@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +7,48 @@
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  
+    <link rel="stylesheet" href="assets/index.css"
     <script src="index.js" defer></script>
-    <title>Document</title>
+    <title>Catálogo de Filmes</title>
 </head>
 <body>
+    <header>
+        <form id="buscar">
+
+            <i class="fi fi-rr-search"></i>
+            <input type="search" id="buscar_filmes" placeholder="Buscar filmes ou por ator...">
+
+        </form>
+    
+        <select id="filtro_genero">
+
+            <option value="">Todos os gêneros</option>
+
+            <option value="acao">Ação</option>
+            <option value="aventura">Aventura</option>
+            <option value="comedia">Comédia</option>
+            <option value="drama">Drama</option>
+            <option value="terror">Terror</option>
+            <option value="ficcao">Ficção científica</option>
+            <option value="romance">Romance</option>
+
+        </select>
+
+        <select id="filtro_ano">
+
+            <option value="">Todos os anos</option>
+
+        </select>
+
+        <div id="perfil_usuario">
+            <img id="foto_perfil" src="foto_perfil.jpg" alt="foto de perfil">
+
+            <button>
+                <i class="fi fi-rr-angle-down"></i>
+            </button>
+        </div>
+    </header>
 
     <nav id="menu_lateral">
 
@@ -39,45 +75,35 @@
                 <i class="fi fi-br-plus"></i>
                 <a href="adicionar_filmes.html">Adicionar Filmes</a>
             </div>
-            <div id="configuracoes">
-                <i class="fi fi-sr-settings"></i>
-                <a href="configuracoes.html">Configurações</a>
-            </div>
             <div id="sair">
                 <i class="fi fi-br-exit"></i>
                 <a href="sair.html">Sair</a>
             </div>
         </div>
     </nav>
+
     <main id="container_principal">
-            
-        <form id="buscar">
 
-            <i class="fi fi-rr-search"></i>
-            <input type="search" id="buscar_filmes" placeholder="Buscar filmes ou por ator...">
+        <section id="conteudo_principal">
+            <div id="carrossel">
 
-        </form>
+                <div id="slides">
+                    <!--Os banners dos filmes serão inseridos aqui pela API -->
+                </div>
 
-        <select id="filtro_genero">
+                <button type="button" id="anterior" aria-label="Filme anterior">
+                    <i class="fi fi-br-angle-left"></i>
+                </button>
 
-            <option value="">Todos os gêneros</option>
+                <button type="button" id="proximo" aria-label="Próximo filme">
+                    <i class="fi fi-br-angle-right"></i>
+                </button>
 
-            <option value="acao">Ação</option>
-            <option value="aventura">Aventura</option>
-            <option value="comedia">Comédia</option>
-            <option value="drama">Drama</option>
-            <option value="terror">Terror</option>
-            <option value="ficcao">Ficção científica</option>
-            <option value="romance">Romance</option>
-
-        </select>
-
-        <select id="filtro_ano">
-
-            <option value="">Todos os anos</option>
-
-        </select>
-
+                <div>
+                    <!-- Os indicadores dos slides serão inseridos aqui -->
+                </div>
+            </div>
+        </section>
 
         <div id="container_perfil">
 
@@ -86,7 +112,7 @@
             <div id="perfil">
 
                 <div id="perfil_img">
-                    <img src="" alt="">
+                    <img src="foto_perfil.jpg" alt="foto do perfil">
                     <h4 id="nome_perfil"></h4>
                     <p id="tempo_perfil"></p>
                 </div>
@@ -109,12 +135,22 @@
             </div>
         </div>
 
-        <h3>Catálogo de Filmes</h3>
+        <div id="Principal_opcao">
+            <h3>Catálogo de Filmes</h3>
+            <a href="recomendacoes_genero.html">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
+            <div id="opcoes_filmes">
+
+            </div>
+        </div>
+
+        <div id="lista_filme">
+
+        </div>
 
         <div id="genero_favorito">
 
             <h4>Suas Recomendações</h4>
-            <a></a>
+            <a href="recomendacoes.html">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
             <p>Com base nos seus gêneros favoritos!</p>
             <div id="filme_genero">
 
@@ -123,9 +159,16 @@
         </div>
 
         <div id="conteiner_filmes">
-            <div id="titulo_filmes">
-                <i></i>
+            <div id="titulo_assistido">
+                <i class="fi fi-rr-star"></i>
                 <h3>Filmes assistidos</h3>
+                <button type="button" id="anterior" aria-label="Filme anterior">
+                    <i class="fi fi-br-angle-left"></i>
+                </button>
+
+                <button type="button" id="proximo" aria-label="Próximo filme">
+                    <i class="fi fi-br-angle-right"></i>
+                </button>
             </div>
             
             <div id="filmes_assistidos">
@@ -135,9 +178,16 @@
         </div>
 
         <div id="conteiner_populares">
-            <div id="titulo_filmes">
-                <i></i>
+            <div id="titulo_populares">
+                <i class="fi fi-sr-fire-flame-curved"></i>
                 <h3>Filmes populares</h3>
+                <button type="button" id="anterior" aria-label="Filme anterior">
+                    <i class="fi fi-br-angle-left"></i>
+                </button>
+
+                <button type="button" id="proximo" aria-label="Próximo filme">
+                    <i class="fi fi-br-angle-right"></i>
+                </button>
             </div>
             <div id="filmes_populares">
 
@@ -149,10 +199,17 @@
             
             <h3>Recomendações por Gênero</h3>
 
-            <div id="filmes_genero">
+            <div id="lista_generos">
+                <a href="recomendacoes_genero.html?genero=acao">Ação</a>
 
+                 <a href="recomendacoes_genero.html?genero=aventura">Aventura</a>
+
+                <a href="recomendacoes_genero.html?genero=ficcao">Ficção científica</a>
+
+                <a href="recomendacoes_genero.html?genero=suspense">Suspense</a>
             </div>
-            <a></a>
+
+            <a href="recomendacoes_genero.html">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         
     </main>

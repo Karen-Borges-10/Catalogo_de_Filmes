@@ -1,0 +1,745 @@
+
+:root {
+    --fundo: #090613;
+    --fundo-menu: #10091d;
+    --card: #171027;
+    --card-secundario: #211139;
+    --roxo: #6500df;
+    --roxo-claro: #a12cff;
+    --borda: #35105c;
+    --branco: #ffffff;
+    --texto-secundario: #c8badb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--branco);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--branco);
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* MENU LATERAL */
+
+#menu_lateral {
+    position: fixed;
+    top: 0;
+    left: 26px;
+    width: 183px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 12px;
+    background-color: var(--fundo-menu);
+    background-image: url("../Fundo Cinematográfico Neon Roxo com Película.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: 1px solid var(--borda);
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    z-index: 20;
+}
+
+#menu_lateral::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 5, 20, 0.55),
+        rgba(10, 5, 20, 0.35) 55%,
+        rgba(10, 5, 20, 0.08)
+    );
+    pointer-events: none;
+}
+
+#menu_lateral > i {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 29px;
+    color: var(--roxo-claro);
+    font-size: 48px;
+}
+
+#menu_lateral_itens {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 7px;
+}
+
+#menu_lateral_itens div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+#menu_lateral_itens div:hover,
+#inicio {
+    background: linear-gradient(100deg, #7100ed, #4d00bd);
+    box-shadow: 0 0 18px rgba(101, 0, 223, 0.35);
+}
+
+#menu_lateral_itens i {
+    width: 25px;
+    color: var(--branco);
+    font-size: 21px;
+    text-align: center;
+}
+
+#menu_lateral_itens a {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* CABEÇALHO */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 208px;
+    right: 0;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 0 30px;
+    background: rgba(9, 6, 19, 0.97);
+    z-index: 15;
+}
+
+#buscar {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex: 1;
+    height: 44px;
+    max-width: 910px;
+    padding: 0 18px;
+    background: #211044;
+    border: 1px solid #301951;
+    border-radius: 30px;
+}
+
+#buscar i {
+    color: #c28aff;
+    font-size: 19px;
+}
+
+#buscar_filmes {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--branco);
+    font-size: 13px;
+}
+
+#buscar_filmes::placeholder {
+    color: #d0c4e0;
+}
+
+#filtro_genero,
+#filtro_ano {
+    height: 43px;
+    min-width: 145px;
+    padding: 0 14px;
+    background: #1b1030;
+    color: var(--branco);
+    border: 1px solid #30164e;
+    border-radius: 25px;
+    outline: none;
+    font-size: 13px;
+}
+
+#filtro_genero option,
+#filtro_ano option {
+    background: #1b1030;
+    color: var(--branco);
+}
+
+#perfil_usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#foto_perfil {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--roxo-claro);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#perfil_usuario button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    font-size: 0;
+}
+
+#perfil_usuario button i {
+    display: none;
+}
+
+#perfil_usuario button::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--branco);
+    border-bottom: 2px solid var(--branco);
+    transform: rotate(45deg) translateY(-2px);
+}
+
+/* ÁREA PRINCIPAL */
+
+#container_principal {
+    position: relative;
+    margin-left: 208px;
+    width: calc(100% - 208px);
+    min-height: 928px;
+    padding: 0 30px 40px 29px;
+}
+
+/* BANNER */
+
+#conteudo_principal {
+    position: absolute;
+    top: 84px;
+    left: 29px;
+    width: calc(100% - 373px);
+    height: 221px;
+}
+
+#carrossel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #130b21;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+#slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#slides > * {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#slides img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#carrossel > button {
+    position: absolute;
+    right: 18px;
+    left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(12, 7, 23, 0.9);
+    color: var(--branco);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    font-size: 16px;
+    z-index: 2;
+}
+
+#carrossel > button:hover {
+    background: var(--roxo);
+}
+
+#carrossel > #anterior {
+    top: 42%;
+    transform: translateY(-50%);
+}
+
+#carrossel > #proximo {
+    top: 62%;
+    transform: translateY(-50%);
+}
+
+/* PERFIL */
+
+#container_perfil {
+    position: absolute;
+    top: 84px;
+    right: 30px;
+    width: 289px;
+    min-height: 220px;
+    padding: 19px;
+    background: linear-gradient(135deg, #1c1034, #250d4b);
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+}
+
+#container_perfil h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+#perfil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+}
+
+#perfil_img {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 13px;
+    width: 100%;
+    margin-bottom: 7px;
+}
+
+#perfil_img img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 75px;
+    height: 75px;
+    border: 2px solid var(--roxo-claro);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#nome_perfil {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 15px;
+}
+
+#tempo_perfil {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+#icone_favoritos,
+#icone_assistir_futuramente,
+#icone_assistidos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    padding: 7px 2px;
+}
+
+#icone_favoritos p:first-child,
+#icone_assistir_futuramente p:first-child,
+#icone_assistidos p:first-child {
+    color: #e1caff;
+    font-size: 19px;
+}
+
+#icone_favoritos p:last-child,
+#icone_assistir_futuramente p:last-child,
+#icone_assistidos p:last-child {
+    color: #e1d8ed;
+    font-size: 11px;
+}
+
+/* CATÁLOGO */
+
+#Principal_opcao {
+    position: absolute;
+    top: 326px;
+    left: 29px;
+    width: calc(100% - 373px);
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#Principal_opcao h3 {
+    font-size: 19px;
+}
+
+#Principal_opcao > a {
+    color: var(--branco);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#Principal_opcao > a i {
+    margin-left: 5px;
+}
+
+#Principal_opcao > a:hover,
+#genero_favorito > a:hover,
+#recomendacoes > a:hover {
+    color: var(--roxo-claro);
+}
+
+#opcoes_filmes {
+    display: none;
+}
+
+#lista_filme {
+    position: absolute;
+    top: 363px;
+    left: 29px;
+    width: calc(100% - 373px);
+    min-height: 189px;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 13px;
+    align-content: start;
+}
+
+#lista_filme > * {
+    min-width: 0;
+    padding: 6px;
+    background: #130d20;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#lista_filme img {
+    display: block;
+    width: 100%;
+    height: 128px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+#lista_filme h4 {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#lista_filme p {
+    margin-top: 6px;
+    color: #ffb000;
+    font-size: 12px;
+}
+
+/* SUAS RECOMENDAÇÕES */
+
+#genero_favorito {
+    position: absolute;
+    top: 338px;
+    right: 30px;
+    width: 289px;
+    min-height: 227px;
+    padding: 17px;
+    background: linear-gradient(135deg, #1c1034, #210d40);
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+}
+
+#genero_favorito h4 {
+    display: inline-block;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+#genero_favorito > a {
+    float: right;
+    color: var(--branco);
+    font-size: 11px;
+}
+
+#genero_favorito > p {
+    clear: both;
+    color: #ded2ec;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+#filme_genero {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    overflow: hidden;
+}
+
+#filme_genero > * {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#filme_genero img {
+    display: block;
+    width: 100%;
+    height: 102px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+#filme_genero h4 {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* FILMES ASSISTIDOS */
+
+#conteiner_filmes {
+    position: absolute;
+    top: 587px;
+    left: 29px;
+    width: calc((100% - 237px) * 0.575);
+    height: 268px;
+    padding: 15px;
+    background: linear-gradient(135deg, #171027, #130c20);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+#titulo_assistido,
+#titulo_populares {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 27px;
+    margin-bottom: 16px;
+}
+
+#titulo_assistido > i,
+#titulo_populares > i {
+    color: var(--roxo-claro);
+    font-size: 22px;
+}
+
+#titulo_assistido h3,
+#titulo_populares h3 {
+    flex: 1;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+#titulo_assistido button,
+#titulo_populares button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    color: var(--branco);
+    background: #28164b;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+#titulo_assistido button:hover,
+#titulo_populares button:hover {
+    background: var(--roxo);
+}
+
+#filmes_assistidos {
+    display: flex;
+    gap: 11px;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+#filmes_assistidos > * {
+    flex: 0 0 112px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#filmes_assistidos img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+#filmes_assistidos h4 {
+    margin-top: 7px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#filmes_assistidos p {
+    margin-top: 5px;
+    color: #ffb000;
+    font-size: 12px;
+}
+
+/* FILMES POPULARES */
+
+#conteiner_populares {
+    position: absolute;
+    top: 587px;
+    left: calc(29px + (100% - 237px) * 0.575 + 18px);
+    width: calc((100% - 237px) * 0.425 - 18px);
+    height: 268px;
+    padding: 15px;
+    background: linear-gradient(135deg, #171027, #130c20);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+#titulo_populares > i {
+    color: #ff8b24;
+}
+
+#filmes_populares {
+    display: flex;
+    gap: 11px;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+#filmes_populares > * {
+    flex: 0 0 90px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#filmes_populares img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+#filmes_populares h4 {
+    margin-top: 7px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#filmes_populares p {
+    margin-top: 5px;
+    color: #ffb000;
+    font-size: 12px;
+}
+
+/* RECOMENDAÇÕES POR GÊNERO */
+
+#recomendacoes {
+    position: absolute;
+    top: 587px;
+    right: 30px;
+    width: 160px;
+    min-height: 268px;
+    padding: 17px 14px;
+    background: linear-gradient(135deg, #1c1034, #210d40);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+#recomendacoes h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+#lista_generos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+#lista_generos a {
+    display: block;
+    width: 100%;
+    padding: 9px 8px;
+    background: #29164b;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 11px;
+    transition: background 0.2s;
+}
+
+#lista_generos a:first-child,
+#lista_generos a:hover {
+    background: linear-gradient(90deg, #7500ef, #5300c7);
+}
+
+#recomendacoes > a {
+    display: block;
+    color: var(--branco);
+    font-size: 11px;
+    text-align: right;
+}
+
+/* EFEITO DOS CARDS */
+
+#lista_filme img,
+#filme_genero img,
+#filmes_assistidos img,
+#filmes_populares img {
+    transition: transform 0.25s;
+}
+
+#lista_filme img:hover,
+#filme_genero img:hover,
+#filmes_assistidos img:hover,
+#filmes_populares img:hover {
+    transform: scale(1.04);
+}
