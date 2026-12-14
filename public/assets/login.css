@@ -1,0 +1,260 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: #31005c;
+}
+
+body {
+    min-height: calc(100vh - 16px);
+    margin: 8px;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #ffffff;
+
+    background-image: url("../Fundo Cinematográfico Neon Roxo com Película.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+
+    border: 1px solid #8e16ed;
+    border-radius: 17px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+/* =========================================
+   CABEÇALHO E LOGO
+========================================= */
+
+header {
+    width: 656px;
+    margin: 20px auto 0;
+
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: 35px 35px;
+
+    align-items: center;
+}
+
+header i {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    font-size: 65px;
+    color: #a000ff;
+}
+
+header h1 {
+    font-size: 31px;
+    line-height: 1.05;
+    font-weight: bold;
+}
+
+header h1:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 1;
+
+    color: #ffffff;
+}
+
+header h1:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+
+    color: #bd20ff;
+}
+
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
+
+main {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================
+   FORMULÁRIO DE LOGIN
+========================================= */
+
+#login {
+    width: 656px;
+    margin: 28px auto 35px;
+    padding: 25px 36px 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 23px;
+
+    background: rgba(12, 0, 29, 0.88);
+
+    border: 1.5px solid #a020f0;
+    border-radius: 36px;
+
+    box-shadow: 0 0 15px rgba(132, 0, 255, 0.12);
+}
+
+/* =========================================
+   TÍTULO E ÍCONE DO LOGIN
+========================================= */
+
+#card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-bottom: 12px;
+}
+
+#card > i {
+    font-size: 76px;
+    color: #a42aff;
+
+    margin-bottom: 7px;
+}
+
+#card h1 {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+#card p {
+    font-size: 22px;
+    font-weight: bold;
+
+    color: #d2b9f5;
+}
+
+/* =========================================
+   GRUPOS DOS CAMPOS
+========================================= */
+
+.grupo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.grupo label {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* =========================================
+   CAMPOS DE PREENCHIMENTO
+========================================= */
+
+.campo {
+    width: 100%;
+    height: 57px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    padding: 0 15px;
+
+    background: rgba(57, 15, 99, 0.45);
+
+    border: 1.5px solid #7220bd;
+    border-radius: 17px;
+
+    box-shadow: inset 0 0 8px rgba(115, 0, 255, 0.08);
+}
+
+.campo i {
+    font-size: 25px;
+    color: #e3d1ff;
+}
+
+.campo input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.campo input::placeholder {
+    color: #d1c1e8;
+    opacity: 1;
+}
+
+/* =========================================
+   BOTÃO ENTRAR
+========================================= */
+
+#entrar {
+    width: 100%;
+    height: 64px;
+
+    margin-top: 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    border: none;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        100deg,
+        #6500ed,
+        #8500ff,
+        #6100e8
+    );
+
+    color: #ffffff;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#entrar i {
+    font-size: 27px;
+}
+
+#entrar:hover {
+    background: linear-gradient(
+        100deg,
+        #8300ff,
+        #a000ff
+    );
+
+    box-shadow: 0 0 18px rgba(153, 0, 255, 0.5);
+}

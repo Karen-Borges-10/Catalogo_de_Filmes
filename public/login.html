@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="assets/login.css">
+    <title>Login</title>
+</head>
+<body>
+    <header>
+        <i class="fi fi-sr-clapper-open"></i>
+        <h1>Gerenciador</h1>
+        <h1>de Filmes</h1>
+    </header>
+
+    <main>
+        <form id="login">
+
+        <div id="card">
+            <i class="fa-solid fa-user-lock"></i>
+            <h1>Acesse sua conta</h1>
+            <p>Entre com seus dados para continuar.</p>
+        </div>
+
+        <div class="grupo">
+            <label for="usuario">Nome de usuário</label>
+            <div class="campo">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="usuario" name="usuario" placeholder="Digite seu nome de usuário" required>
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label for="senha">Senha</label>
+            <div class="campo">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+            </div>
+        </div>
+
+        <button id="entrar" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Entrar
+        </button>
+
+        </form>
+    </main>
+</body>
+</html>
