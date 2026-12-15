@@ -1,0 +1,145 @@
+
+/* ========================================
+   JANELA DE RESULTADOS DA PESQUISA
+======================================== */
+
+#resultados_busca {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 30px;
+    width: min(910px, calc(100% - 60px));
+    max-height: 300px;
+    padding: 12px;
+    background: #130b21;
+    border: 1px solid #57208a;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 30;
+    box-sizing: border-box;
+}
+
+/* MOSTRAR SOMENTE QUANDO PESQUISAR */
+
+#resultados_busca.aberto {
+    display: block;
+}
+
+/* ========================================
+   SEÇÕES DE ATORES E FILMES
+======================================== */
+
+#resultados_busca .secao_resultado_busca {
+    width: 100%;
+    margin: 0 0 14px;
+}
+
+#resultados_busca .secao_resultado_busca h3 {
+    color: #bd20ff;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+/* ========================================
+   GRADE DE ATORES E FILMES
+   OCUPA TODA A LARGURA DISPONÍVEL
+======================================== */
+
+#resultados_busca .grade_atores_busca,
+#resultados_busca .grade_filmes_busca {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    justify-content: stretch;
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   CARDS INDIVIDUAIS
+======================================== */
+
+#resultados_busca .card_ator_busca,
+#resultados_busca .card_resultado_busca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    margin: 0;
+    gap: 6px;
+    background: #211044;
+    border: 1px solid #301951;
+    border-radius: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* ========================================
+   FOTOS DOS ATORES
+======================================== */
+
+#resultados_busca .card_ator_busca img {
+    display: block;
+    width: 55px;
+    height: 65px;
+    min-width: 55px;
+    max-width: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ========================================
+   PÔSTERES DOS FILMES
+======================================== */
+
+#resultados_busca .card_resultado_busca img {
+    display: block;
+    width: 65px;
+    height: 90px;
+    min-width: 65px;
+    max-width: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ========================================
+   NOMES DOS ATORES E FILMES
+======================================== */
+
+#resultados_busca .card_ator_busca h4,
+#resultados_busca .card_resultado_busca h4 {
+    display: block;
+    width: 100%;
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+/* ========================================
+   EFEITO AO PASSAR O MOUSE
+======================================== */
+
+#resultados_busca .card_ator_busca:hover,
+#resultados_busca .card_resultado_busca:hover {
+    border-color: #bd20ff;
+    background: #301451;
+}
+
+/* ========================================
+   MENSAGEM DE PESQUISA
+======================================== */
+
+#resultados_busca .mensagem_busca {
+    color: #ffffff;
+    font-size: 12px;
+    margin: 0;
+}

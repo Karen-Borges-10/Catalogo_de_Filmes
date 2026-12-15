@@ -1,0 +1,400 @@
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: #000000;
+}
+
+body {
+    min-height: calc(100vh - 16px);
+    margin: 8px;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #ffffff;
+
+    background-color: #000000;
+
+    border: 1px solid #8e16ed;
+    border-radius: 17px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+header {
+    width: 100%;
+    min-height: 115px;
+
+    margin: 0;
+    padding: 18px 45px;
+
+    background-color: #31005c;
+
+    border-radius: 16px 16px 0 0;
+
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    grid-template-rows: 38px 38px;
+
+    align-items: center;
+}
+
+header > i {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    font-size: 65px;
+    color: #a000ff;
+
+    text-shadow: 0 0 12px #a000ff;
+}
+
+header h1 {
+    font-size: 31px;
+    line-height: 1.05;
+    font-weight: bold;
+}
+
+header h1:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 1;
+
+    color: #ffffff;
+}
+
+header h1:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 2;
+
+    color: #bd20ff;
+}
+
+
+/* ========================================
+   FOTO E BOTÃO DO PERFIL
+======================================== */
+
+#perfil_usuario {
+    grid-column: 3;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#foto_perfil {
+    width: 44px;
+    height: 44px;
+
+    border: 2px solid #bd20ff;
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+#btn_perfil {
+    width: 20px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    font-size: 0;
+    cursor: pointer;
+}
+
+#btn_perfil i {
+    display: none;
+}
+
+#btn_perfil::after {
+    content: "";
+
+    width: 9px;
+    height: 9px;
+
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+
+    transform: rotate(45deg) translateY(-2px);
+}
+
+
+/* ========================================
+   ÁREA PRINCIPAL DO CATÁLOGO
+======================================== */
+
+#principal {
+    width: 100%;
+    min-height: 500px;
+
+    padding: 30px 45px;
+    margin: 0;
+
+    background-color: #000000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    border-radius: 0 0 16px 16px;
+}
+
+
+/* ========================================
+   BOTÃO VOLTAR
+======================================== */
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+
+    padding: 11px 18px;
+
+    background: linear-gradient(135deg, #31005c, #4d0085);
+
+    border: 1px solid #8e16ed;
+    border-radius: 25px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    box-shadow: 0 0 10px rgba(142, 22, 237, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.voltar i {
+    color: #bd20ff;
+    font-size: 16px;
+
+    transition: transform 0.3s ease;
+}
+
+.voltar:hover {
+    background: linear-gradient(135deg, #6500a8, #8e16ed);
+
+    border-color: #bd20ff;
+
+    box-shadow: 0 0 16px rgba(189, 32, 255, 0.5);
+
+    transform: translateY(-2px);
+}
+
+.voltar:hover i {
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+.voltar:focus-visible {
+    outline: 2px solid #bd20ff;
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   TÍTULO DO CATÁLOGO
+======================================== */
+
+#titulo_catalogo {
+    width: 100%;
+
+    color: #ffffff;
+    font-size: 23px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid #35105c;
+}
+
+
+/* ========================================
+   GRADE DO CATÁLOGO
+======================================== */
+
+#lista_catalogo {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, 90px);
+
+    justify-content: start;
+
+    gap: 25px 18px;
+
+    width: 100%;
+
+    padding: 5px 0 30px;
+}
+
+
+/* ========================================
+   CARDS DOS FILMES
+======================================== */
+
+.card_catalogo {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 90px;
+    min-width: 90px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    transition: transform 0.25s ease;
+}
+
+.card_catalogo:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ========================================
+   IMAGEM DO FILME
+======================================== */
+
+.imagem_catalogo {
+    position: relative;
+
+    width: 90px;
+    height: 140px;
+
+    flex: none;
+
+    overflow: hidden;
+
+    border-radius: 7px;
+
+    background-color: #211139;
+}
+
+.imagem_catalogo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 7px;
+
+    transition: transform 0.25s ease;
+}
+
+.card_catalogo:hover .imagem_catalogo img {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   BOTÃO DE FAVORITO
+======================================== */
+
+.btn_favorito {
+    position: absolute;
+
+    top: 7px;
+    right: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    padding: 0;
+
+    background: rgba(9, 6, 19, 0.75);
+
+    border: none;
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    z-index: 2;
+
+    transition: background 0.2s ease;
+}
+
+.btn_favorito:hover {
+    background: rgba(9, 6, 19, 0.95);
+}
+
+.btn_favorito.favoritado {
+    color: #ff3b81;
+}
+
+
+/* ========================================
+   TÍTULO DO FILME
+======================================== */
+
+.titulo_catalogo {
+    margin-top: 7px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   AVALIAÇÃO DO FILME
+======================================== */
+
+.avaliacao_catalogo {
+    margin-top: 5px;
+
+    color: #ffb000;
+
+    font-size: 12px;
+}

@@ -167,24 +167,7 @@ header {
     color: #d0c4e0;
 }
 
-#filtro_genero,
-#filtro_ano {
-    height: 43px;
-    min-width: 145px;
-    padding: 0 14px;
-    background: #1b1030;
-    color: var(--branco);
-    border: 1px solid #30164e;
-    border-radius: 25px;
-    outline: none;
-    font-size: 13px;
-}
-
-#filtro_genero option,
-#filtro_ano option {
-    background: #1b1030;
-    color: var(--branco);
-}
+/* PERFIL DO CABEÇALHO */
 
 #perfil_usuario {
     display: flex;
@@ -200,7 +183,9 @@ header {
     object-fit: cover;
 }
 
-#perfil_usuario button {
+/* LINK DO PERFIL */
+
+#btn_perfil {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -212,13 +197,14 @@ header {
     outline: none;
     box-shadow: none;
     font-size: 0;
+    cursor: pointer;
 }
 
-#perfil_usuario button i {
+#btn_perfil i {
     display: none;
 }
 
-#perfil_usuario button::after {
+#btn_perfil::after {
     content: "";
     width: 9px;
     height: 9px;
@@ -462,11 +448,20 @@ header {
     font-size: 19px;
 }
 
-#icone_favoritos p:last-child,
-#icone_assistir_futuramente p:last-child,
-#icone_assistidos p:last-child {
+#icone_favoritos p:nth-of-type(2),
+#icone_assistir_futuramente p:nth-of-type(2),
+#icone_assistidos p:nth-of-type(2) {
     color: #e1d8ed;
     font-size: 11px;
+}
+
+/* CONTADORES DO PERFIL */
+
+.contador_perfil {
+    color: #bd20ff;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(161, 44, 255, 0.5);
 }
 
 /* CATÁLOGO */
@@ -604,11 +599,13 @@ header {
     top: 338px;
     right: 30px;
     width: 289px;
+    height: 227px;
     min-height: 227px;
     padding: 17px;
     background: linear-gradient(135deg, #1c1034, #210d40);
     border: 1px solid var(--borda);
     border-radius: 13px;
+    overflow: hidden;
 }
 
 #genero_favorito > h4 {
@@ -641,7 +638,8 @@ header {
     align-items: flex-start;
     gap: 12px;
     width: 100%;
-    min-height: 145px;
+    height: 135px;
+    min-height: 135px;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-behavior: smooth;
@@ -654,7 +652,7 @@ header {
 
 /* CARD DO FILME RECOMENDADO */
 
-#filme_genero .card_recomendado {
+#filme_genero .card_recomendacao_genero {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -664,16 +662,17 @@ header {
     overflow: hidden;
 }
 
-#filme_genero .imagem_recomendado {
+#filme_genero .imagem_recomendacao_genero {
     position: relative;
     width: 75px;
-    height: 110px;
+    height: 100px;
+    flex: none;
     overflow: hidden;
     border-radius: 7px;
     background: var(--card-secundario);
 }
 
-#filme_genero .imagem_recomendado img {
+#filme_genero .imagem_recomendacao_genero img {
     display: block;
     width: 100%;
     height: 100%;
@@ -682,23 +681,24 @@ header {
     transition: transform 0.25s;
 }
 
-/* BOTÃO DE FAVORITO DAS RECOMENDAÇÕES */
+/* BOTÃO DE FAVORITO NAS RECOMENDAÇÕES */
 
 #filme_genero .btn_favorito {
     position: absolute;
-    top: 6px;
-    right: 6px;
+    top: 7px;
+    right: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 25px;
-    height: 25px;
+    width: 27px;
+    height: 27px;
     padding: 0;
-    background: rgba(9, 6, 19, 0.75);
+    background: rgba(9, 6, 19, 0.65);
     border: none;
     border-radius: 50%;
     color: var(--branco);
-    font-size: 15px;
+    font-size: 17px;
+    cursor: pointer;
     z-index: 2;
 }
 
@@ -710,13 +710,13 @@ header {
     color: #ff3b81;
 }
 
-#filme_genero .card_recomendado h4 {
+#filme_genero .card_recomendacao_genero h4 {
     margin-top: 7px;
     color: var(--branco);
     font-size: 10px;
     font-weight: 500;
-    line-height: 1.4;
-    text-align: center;
+    line-height: 1.3;
+    text-align: left;
 }
 
 /* MENSAGEM SEM GÊNEROS ESCOLHIDOS */
@@ -728,7 +728,7 @@ header {
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 145px;
+    min-height: 135px;
     padding: 10px 12px;
     gap: 9px;
     text-align: center;
@@ -1074,3 +1074,95 @@ header {
 #filmes_populares img:hover {
     transform: scale(1.04);
 }
+
+
+/* ========================================
+   RESULTADOS DA PESQUISA
+======================================== */
+
+#resultados_busca {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 30px;
+    width: min(910px, calc(100% - 60px));
+    max-height: 480px;
+    padding: 15px;
+    background: #130b21;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+    overflow-y: auto;
+    z-index: 30;
+}
+
+#resultados_busca.aberto {
+    display: block;
+}
+
+#resultados_busca h3 {
+    margin-bottom: 14px;
+    color: var(--roxo-claro);
+    font-size: 16px;
+}
+
+.lista_resultados_busca {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.card_resultado_busca {
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+    min-width: 100px;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card_resultado_busca:hover {
+    transform: translateY(-4px);
+    border-color: var(--roxo-claro);
+}
+
+.card_resultado_busca img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+}
+
+.card_resultado_busca h4 {
+    padding: 8px 6px;
+    color: var(--branco);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.mensagem_busca {
+    padding: 18px 8px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+#resultados_busca::-webkit-scrollbar {
+    width: 6px;
+}
+
+#resultados_busca::-webkit-scrollbar-track {
+    background: #1b1030;
+    border-radius: 10px;
+}
+
+#resultados_busca::-webkit-scrollbar-thumb {
+    background: var(--roxo);
+    border-radius: 10px;
+}
+

@@ -9,7 +9,10 @@
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  
     <link rel="stylesheet" href="assets/index.css">
+    <link rel="stylesheet" href="assets/buscar.css">
     <script type="module" src="index.js" defer></script>
+    <script type="module" src="buscar.js" defer></script>
+    <script src="perfil.js" defer></script>
     <title>Catálogo de Filmes</title>
 </head>
 <body>
@@ -20,33 +23,14 @@
             <input type="search" id="buscar_filmes" placeholder="Buscar filmes ou por ator...">
 
         </form>
-    
-        <select id="filtro_genero">
+        <div id="resultados_busca">
 
-            <option value="">Todos os gêneros</option>
-
-            <option value="acao">Ação</option>
-            <option value="aventura">Aventura</option>
-            <option value="comedia">Comédia</option>
-            <option value="drama">Drama</option>
-            <option value="terror">Terror</option>
-            <option value="ficcao">Ficção científica</option>
-            <option value="romance">Romance</option>
-
-        </select>
-
-        <select id="filtro_ano">
-
-            <option value="">Todos os anos</option>
-
-        </select>
+        </div>
 
         <div id="perfil_usuario">
             <img id="foto_perfil" src="foto_perfil.jpg" alt="foto de perfil">
 
-            <button>
-                <i class="fi fi-rr-angle-down"></i>
-            </button>
+            <a id="btn_perfil" href="conta.html"><i class="fi fi-rr-angle-down"></i></a>
         </div>
     </header>
 
@@ -71,10 +55,7 @@
                 <i class="fi fi-rr-star"></i>
                 <a href="assistidos.html">Assistidos</a>
             </div>
-            <div id="adicionar_filmes">
-                <i class="fi fi-br-plus"></i>
-                <a href="adicionar_filmes.html">Adicionar Filmes</a>
-            </div>
+
             <div id="sair">
                 <i class="fi fi-br-exit"></i>
                 <a href="logout.php">Sair</a>
@@ -118,18 +99,21 @@
                 </div>
 
                 <div id="icone_favoritos">
-                    <p ><i class="fi fi-rr-heart"></i></p>
+                    <p><i class="fi fi-rr-heart"></i></p>
                     <p>Favoritos</p>
+                    <span id="contador_favoritos" class="contador_perfil">0</span>
                 </div>
 
                 <div id="icone_assistir_futuramente">
-                    <p ><i class="fi fi-sr-clapper-open"></i></p>
+                    <p><i class="fi fi-sr-clapper-open"></i></p>
                     <p>Para assistir</p>
+                    <span id="contador_para_assistir" class="contador_perfil">0</span>
                 </div>
 
                 <div id="icone_assistidos">
-                    <p ><i class="fa-regular fa-circle-check"></i></p>
+                    <p><i class="fi fi-rr-check-circle"></i></p>
                     <p>Assistidos</p>
+                    <span id="contador_assistidos" class="contador_perfil">0</span>
                 </div>
 
             </div>
@@ -137,7 +121,7 @@
 
         <div id="Principal_opcao">
             <h3>Catálogo de Filmes</h3>
-            <a href="recomendacoes_genero.html">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="catalogo.html">Ver mais <i class="fa-solid fa-arrow-right"></i></a>
             <div id="opcoes_filmes">
 
             </div>

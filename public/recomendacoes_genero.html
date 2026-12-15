@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/recomendacoes_genero.css">
+    <script type="module" src="recomendacoes_genero.js" defer></script>
+    <title>Seleção de Gêneros</title>
+</head>
+<body>
+    <header>
+        <i class="fi fi-sr-clapper-open"></i>
+        <h1>Gerenciador</h1>
+        <h1>de Filmes</h1>
+
+        <div id="perfil_usuario">
+            <img id="foto_perfil" src="foto_perfil.jpg" alt="foto de perfil">
+
+            <a id="btn_perfil" href="conta.html"><i class="fi fi-rr-angle-down"></i></a>
+        </div>
+    </header>
+    <main>
+        <a href="index.html" class="voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>voltar para a página principal</span>
+        </a>
+        <section id="container_generos">
+
+            <div id="titulo_generos">
+                <h2>Escolha seus gêneros favoritos</h2>
+                <p>
+                    Selecione os gêneros de filmes que você mais gosta
+                    para receber recomendações personalizadas.
+                </p>
+            </div>
+
+            <div id="lista_generos">
+                <!-- Os gêneros serão carregados pela API -->
+            </div>
+
+            <div id="acoes">
+
+                <span id="quantidade_selecionada">
+                    0 gêneros selecionados
+                </span>
+
+                <button type="button" id="salvar_generos">
+                    Salvar minhas escolhas
+                </button>
+
+            </div>
+
+        </section>
+    </main>
+    
+</body>
+</html>

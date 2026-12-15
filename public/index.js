@@ -216,6 +216,8 @@ function criar_botao_favorito(filme, favoritos){
         );
 
         atualizar_coracoes(favoritos);
+
+        window.dispatchEvent(new Event('listasAtualizadas'));
     });
     return favorito;
 }
@@ -256,9 +258,14 @@ function criar_catalogo(lancamentos){
 
 buscar_lancamentos();
 
+
+
 const filme_genero = document.querySelector('#filme_genero');
 
+let filmes_recomendados_genero = [];
+
 function mostrar_recomendacao_vazia(){
+
     filme_genero.innerHTML = '';
 
     let mensagem = document.createElement('div');
@@ -268,7 +275,7 @@ function mostrar_recomendacao_vazia(){
     titulo.textContent = 'Vamos descobrir seu estilo!';
 
     let texto = document.createElement('p');
-    texto.textContent = 'Escolha seus gêneros cinematográficos favoritos para receber recomendações de filmes que combinam com você.';
+    texto.textContent = 'Você ainda não escolheu seus gêneros favoritos. Escolha seus gêneros para receber recomendações personalizadas.';
 
     let link = document.createElement('a');
     link.href = 'recomendacoes_genero.html';
@@ -278,24 +285,112 @@ function mostrar_recomendacao_vazia(){
     filme_genero.appendChild(mensagem);
 }
 
-mostrar_recomendacao_vazia();
+function criar_cards_recomendacao(filmes){
+
+    filme_genero.innerHTML = '';
+
+    let recomendacoes = filmes.slice(0, 3);
+
+    let favoritos = recuperar_favoritos();
+
+    recomendacoes.forEach(function(filme){
+
+        let card = document.createElement('div');
+        card.classList.add('card_recomendacao_genero');
+
+        let area_imagem = document.createElement('div');
+        area_imagem.classList.add('imagem_recomendacao_genero');
+
+        if(filme.poster_path){
+
+            let imagem = document.createElement('img');
+
+            imagem.src = URL_IMAGENS + 'w500' + filme.poster_path;
+            imagem.alt = 'Pôster do filme ' + filme.title;
+            imagem.loading = 'lazy';
+
+            area_imagem.appendChild(imagem);
+        }
+
+        let favorito = criar_botao_favorito(filme, favoritos);
+        
+        area_imagem.appendChild(favorito);
+
+        let titulo = document.createElement('h4');
+        titulo.classList.add('titulo_recomendacao_genero');
+        titulo.textContent = filme.title;
+
+        card.append(area_imagem, titulo);
+
+        filme_genero.appendChild(card);
+    });
+}
+
+function carregar_recomendacoes_genero(){
+
+    let generos = JSON.parse(
+        localStorage.getItem('generos_favoritos')
+    ) || [];
+
+    if(generos.length === 0){
+
+        mostrar_recomendacao_vazia();
+
+        return;
+    }
+
+    let ids_generos = generos.map(function(genero){
+        return genero.id;
+    });
+
+    consultarAPI('/discover/movie', {
+        with_genres: ids_generos.join('|'),
+        sort_by: 'popularity.desc',
+        page: 1
+    })
+    .then(function(dados){
+
+        filmes_recomendados_genero = dados.results;
+
+        if(filmes_recomendados_genero.length === 0){
+
+            filme_genero.textContent =
+                'Não encontramos filmes para os gêneros selecionados.';
+
+            return;
+        }
+
+        criar_cards_recomendacao(filmes_recomendados_genero);
+
+    })
+    .catch(function(erro){
+
+        console.error('Erro ao buscar recomendações por gênero:', erro);
+
+        filme_genero.textContent =
+            'Não foi possível carregar suas recomendações.';
+    });
+}
+
+carregar_recomendacoes_genero();
 
 const lista_assistidos = document.querySelector('#filmes_assistidos');
 const anterior2 = document.querySelector('#anterior2');
 const proximo2 = document.querySelector('#proximo2');
 
 function buscar_filmes_assistidos(){
+
     let assistidos = JSON.parse(
         localStorage.getItem('filmes_assistidos')
     ) || [];
 
     if(assistidos.length === 0){
         mostrar_mensagem_vazia();
-
     }else{
         criar_lista_assistidos(assistidos);
     }
 }
+
 
 function mostrar_mensagem_vazia(){
     lista_assistidos.innerHTML = '';
