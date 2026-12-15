@@ -8,6 +8,14 @@ const indicadores = document.querySelector('#indicadores');
 let filmes = [];
 let indice_atual = 0;
 
+function abrir_detalhes(filme){
+    sessionStorage.setItem('filme_selecionado', JSON.stringify({
+        id: filme.id
+    }));
+
+    window.location.href = 'detalhes.html';
+}
+
 function buscar_filmes_destaque(){
 
     consultarAPI('/movie/popular').then(function(dados){
@@ -54,6 +62,11 @@ function criar_slides(){
 
         conteudo.append(titulo, sinopse);
         banner.append(imagem, conteudo);
+
+        banner.addEventListener('click', function(){
+            abrir_detalhes(filme);
+        });
+
         slides.appendChild(banner);
     }
 }
@@ -194,7 +207,9 @@ function criar_botao_favorito(filme, favoritos){
         );
     }
 
-    favorito.addEventListener('click', function(){
+    favorito.addEventListener('click', function(event){
+        event.stopPropagation();
+
         let favoritos = recuperar_favoritos();
 
         let posicao = favoritos.findIndex(function(item){
@@ -252,6 +267,11 @@ function criar_catalogo(lancamentos){
         titulo.textContent = filme.title;
 
         card.append(area_imagem, titulo);
+
+       card.addEventListener('click', function(){
+            abrir_detalhes(filme);
+        }); 
+
         lista_filmes.appendChild(card);
     }
 }
@@ -321,6 +341,10 @@ function criar_cards_recomendacao(filmes){
         titulo.textContent = filme.title;
 
         card.append(area_imagem, titulo);
+
+        card.addEventListener('click', function(){
+            abrir_detalhes(filme);
+        });
 
         filme_genero.appendChild(card);
     });
@@ -439,6 +463,11 @@ function criar_lista_assistidos(assistidos){
         titulo.textContent = filme.title;
 
         card.append(area_imagem, titulo);
+
+        card.addEventListener('click', function(){
+            abrir_detalhes(filme);
+        });
+
         lista_assistidos.appendChild(card);
     }
 }
@@ -503,6 +532,12 @@ function criar_lista_populares(populares){
         titulo.textContent = filme.title;
 
         card.append(area_imagem, titulo);
+
+        card.addEventListener('click', function(){
+            abrir_detalhes(filme);
+        });
+
+
         lista_populares.appendChild(card);
     }
 }

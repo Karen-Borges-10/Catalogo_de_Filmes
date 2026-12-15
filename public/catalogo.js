@@ -75,7 +75,9 @@ function criar_botao_favorito(filme, favoritos){
         );
     }
 
-    favorito.addEventListener('click', function(){
+    favorito.addEventListener('click', function(event){
+        event.stopPropagation();
+        
         let favoritos = recuperar_favoritos();
 
         let posicao = favoritos.findIndex(function(item){
@@ -138,6 +140,16 @@ function criar_catalogo(filmes){
         avaliacao.textContent = '★ ' + (filme.vote_average || 0).toFixed(1);
 
         card.append(area_imagem, titulo, avaliacao);
+
+        card.addEventListener('click', function(){
+
+            sessionStorage.setItem('filme_selecionado', JSON.stringify({
+                id: filme.id
+            }));
+
+            window.location.href = 'detalhes.html';
+
+        });
 
         lista_catalogo.appendChild(card);
     });

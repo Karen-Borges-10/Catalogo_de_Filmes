@@ -133,6 +133,14 @@ function mostrar_resultados(atores, filmes) {
             const card = document.createElement('div');
             card.classList.add('card_resultado_busca');
 
+            card.addEventListener('click', function() {
+            sessionStorage.setItem('filme_selecionado', JSON.stringify({
+                id: filme.id
+            }));
+
+            window.location.href = 'detalhes.html';
+        });
+
             const imagem = document.createElement('img');
             imagem.src = URL_IMAGENS + 'w185' + filme.poster_path;
             imagem.alt = filme.title || 'Pôster do filme';

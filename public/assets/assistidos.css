@@ -418,37 +418,3 @@ header h1:nth-of-type(2) {
 
     line-height: 1.6;
 }
-
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
-@media (max-width: 600px) {
-
-    #principal {
-        padding: 25px 20px;
-    }
-
-    #lista_assistidos {
-        grid-template-columns: repeat(auto-fill, 90px);
-        justify-content: space-between;
-        column-gap: 10px;
-    }
-
-    #titulo_assistidos {
-        font-size: 19px;
-    }
-
-    header {
-        padding: 18px 20px;
-        grid-template-columns: 65px 1fr auto;
-    }
-
-    header > i {
-        font-size: 48px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-}

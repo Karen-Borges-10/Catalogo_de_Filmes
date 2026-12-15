@@ -62,7 +62,8 @@ function carregar_filmes(){
         icone.classList.add('fi', 'fi-rr-trash');
         botao_remover.appendChild(icone);
 
-        botao_remover.addEventListener('click', function(){
+        botao_remover.addEventListener('click', function(event){
+            event.stopPropagation();
             remover_filme(filme.id);
         });
 
@@ -79,6 +80,15 @@ function carregar_filmes(){
             : 'Avaliação indisponível';
 
         card.append(area_imagem, titulo, avaliacao);
+
+        card.addEventListener('click', function(){
+            sessionStorage.setItem('filme_selecionado', JSON.stringify({
+                id: filme.id
+            }));
+
+            window.location.href = 'detalhes.html';
+        });
+
         lista_assistir.appendChild(card);
     });
 }
