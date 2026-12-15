@@ -272,8 +272,6 @@ header {
     overflow: hidden;
 }
 
-/* Imagem do banner */
-
 #slides img {
     position: absolute;
     inset: 0;
@@ -283,8 +281,6 @@ header {
     object-fit: cover;
     z-index: 0;
 }
-
-/* Sombra sobre a imagem para destacar os textos */
 
 #slides .slide::after {
     content: "";
@@ -299,8 +295,6 @@ header {
     z-index: 1;
     pointer-events: none;
 }
-
-/* Conteúdo do banner */
 
 .conteudo_slide {
     position: absolute;
@@ -326,7 +320,7 @@ header {
     max-width: 520px;
 }
 
-/* Botões de navegação */
+/* BOTÕES DO CARROSSEL */
 
 #carrossel > button {
     position: absolute;
@@ -359,7 +353,7 @@ header {
     transform: translateY(-50%);
 }
 
-/* Indicadores */
+/* INDICADORES */
 
 #indicadores {
     position: absolute;
@@ -512,40 +506,49 @@ header {
     display: none;
 }
 
+/* GRADE DO CATÁLOGO */
+
 #lista_filme {
     position: absolute;
     top: 363px;
     left: 29px;
-    width: calc(100% - 368px);
+    width: calc(100% - 378px);
     min-height: 189px;
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 13px;
-    align-content: start;
+    align-content: flex-start;
 }
 
-/* Card individual */
+/* CARDS DO CATÁLOGO */
 
 #lista_filme .card_filme {
-    position: relative;
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    padding: 6px;
-    background: #130d20;
-    border-radius: 9px;
+    flex: 0 0 90px;
+    width: 90px;
+    min-width: 90px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
     overflow: hidden;
+    transition: transform 0.25s;
 }
 
-/* Área reservada para o pôster e para o coração */
+#lista_filme .card_filme:hover {
+    transform: translateY(-3px);
+}
 
 #lista_filme .imagem_filme {
     position: relative;
-    width: 100%;
-    height: 116px;
-    flex: 0 0 116px;
+    width: 90px;
+    height: 140px;
+    flex: none;
+    margin: 0;
     overflow: hidden;
     border-radius: 7px;
+    background: #211139;
 }
 
 #lista_filme .imagem_filme img {
@@ -557,8 +560,6 @@ header {
     transition: transform 0.25s;
 }
 
-/* Botão de favorito sobre o canto superior direito do pôster */
-
 #lista_filme .btn_favorito {
     position: absolute;
     top: 7px;
@@ -569,7 +570,7 @@ header {
     width: 27px;
     height: 27px;
     padding: 0;
-    background: rgba(9, 6, 19, 0.45);
+    background: rgba(9, 6, 19, 0.65);
     border: none;
     border-radius: 50%;
     color: var(--branco);
@@ -578,23 +579,22 @@ header {
     z-index: 2;
 }
 
+#lista_filme .btn_favorito:hover {
+    background: rgba(9, 6, 19, 0.9);
+}
+
 #lista_filme .btn_favorito.favoritado {
     color: #ff3b81;
 }
 
 #lista_filme .card_filme h4 {
-    margin-top: 8px;
+    margin-top: 7px;
+    padding: 0 2px;
     color: var(--branco);
-    font-size: 12px;
-    line-height: 1.3;
+    font-size: 11px;
+    line-height: 1.4;
     font-weight: 500;
     overflow-wrap: anywhere;
-}
-
-/* Caso algum filme não tenha pôster, mantém a área do card organizada */
-
-#lista_filme .imagem_filme:empty {
-    background: #211139;
 }
 
 /* SUAS RECOMENDAÇÕES */
@@ -611,7 +611,7 @@ header {
     border-radius: 13px;
 }
 
-#genero_favorito h4 {
+#genero_favorito > h4 {
     display: inline-block;
     font-size: 15px;
     margin-bottom: 10px;
@@ -623,39 +623,161 @@ header {
     font-size: 11px;
 }
 
+#genero_favorito > a:hover {
+    color: var(--roxo-claro);
+}
+
 #genero_favorito > p {
     clear: both;
     color: #ded2ec;
     font-size: 11px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
 }
+
+/* LISTA DE FILMES RECOMENDADOS */
 
 #filme_genero {
     display: flex;
+    align-items: flex-start;
     gap: 12px;
     width: 100%;
+    min-height: 145px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+#filme_genero::-webkit-scrollbar {
+    display: none;
+}
+
+/* CARD DO FILME RECOMENDADO */
+
+#filme_genero .card_recomendado {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 75px;
+    width: 75px;
+    min-width: 75px;
     overflow: hidden;
 }
 
-#filme_genero > * {
-    flex: 1;
-    min-width: 0;
+#filme_genero .imagem_recomendado {
+    position: relative;
+    width: 75px;
+    height: 110px;
     overflow: hidden;
+    border-radius: 7px;
+    background: var(--card-secundario);
 }
 
-#filme_genero img {
+#filme_genero .imagem_recomendado img {
     display: block;
     width: 100%;
-    height: 102px;
+    height: 100%;
     object-fit: cover;
     border-radius: 7px;
+    transition: transform 0.25s;
 }
 
-#filme_genero h4 {
-    display: block;
+/* BOTÃO DE FAVORITO DAS RECOMENDAÇÕES */
+
+#filme_genero .btn_favorito {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    background: rgba(9, 6, 19, 0.75);
+    border: none;
+    border-radius: 50%;
+    color: var(--branco);
+    font-size: 15px;
+    z-index: 2;
+}
+
+#filme_genero .btn_favorito:hover {
+    background: rgba(9, 6, 19, 0.9);
+}
+
+#filme_genero .btn_favorito.favoritado {
+    color: #ff3b81;
+}
+
+#filme_genero .card_recomendado h4 {
     margin-top: 7px;
-    font-size: 11px;
+    color: var(--branco);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
     text-align: center;
+}
+
+/* MENSAGEM SEM GÊNEROS ESCOLHIDOS */
+
+#filme_genero > .mensagem_recomendacao {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 145px;
+    padding: 10px 12px;
+    gap: 9px;
+    text-align: center;
+    overflow: visible;
+}
+
+#filme_genero .mensagem_recomendacao i {
+    color: var(--roxo-claro);
+    font-size: 27px;
+    margin-bottom: 3px;
+    filter: drop-shadow(0 0 7px rgba(161, 44, 255, 0.5));
+}
+
+#filme_genero .mensagem_recomendacao h4 {
+    width: 100%;
+    color: var(--roxo-claro);
+    font-size: 15px;
+    line-height: 1.3;
+    margin: 0;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(161, 44, 255, 0.3);
+}
+
+#filme_genero .mensagem_recomendacao p {
+    max-width: 230px;
+    color: var(--texto-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+    text-align: center;
+}
+
+#filme_genero .mensagem_recomendacao a {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 8px 15px;
+    background: linear-gradient(90deg, #7500ef, #5300c7);
+    border: 1px solid rgba(193, 133, 255, 0.25);
+    border-radius: 20px;
+    color: var(--branco);
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#filme_genero .mensagem_recomendacao a:hover {
+    background: linear-gradient(90deg, #8b21ff, #6500df);
+    box-shadow: 0 0 13px rgba(161, 44, 255, 0.5);
+    transform: translateY(-2px);
 }
 
 /* FILMES ASSISTIDOS */
@@ -716,6 +838,8 @@ header {
     background: var(--roxo);
 }
 
+/* LISTA DE FILMES ASSISTIDOS */
+
 #filmes_assistidos {
     display: flex;
     gap: 11px;
@@ -724,7 +848,7 @@ header {
     overflow: hidden;
 }
 
-#filmes_assistidos > * {
+#filmes_assistidos > *:not(.mensagem_vazia) {
     flex: 0 0 112px;
     min-width: 0;
     overflow: hidden;
@@ -750,6 +874,44 @@ header {
     font-size: 12px;
 }
 
+/* MENSAGEM QUANDO NÃO EXISTEM FILMES ASSISTIDOS */
+
+#filmes_assistidos > .mensagem_vazia {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+    overflow: visible;
+    text-align: center;
+}
+
+#filmes_assistidos > .mensagem_vazia h4 {
+    width: 100%;
+    margin: 0;
+    color: var(--roxo-claro);
+    font-size: 20px;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(161, 44, 255, 0.4);
+}
+
+#filmes_assistidos > .mensagem_vazia p {
+    width: 100%;
+    max-width: 330px;
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
 /* FILMES POPULARES */
 
 #conteiner_populares {
@@ -768,12 +930,21 @@ header {
     color: #ff8b24;
 }
 
+/* LISTA HORIZONTAL DOS FILMES POPULARES */
+
 #filmes_populares {
     display: flex;
     gap: 11px;
     width: 100%;
     height: 190px;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+#filmes_populares::-webkit-scrollbar {
+    display: none;
 }
 
 #filmes_populares > * {
@@ -782,12 +953,48 @@ header {
     overflow: hidden;
 }
 
-#filmes_populares img {
-    display: block;
+#filmes_populares .imagem_popular {
+    position: relative;
     width: 100%;
     height: 140px;
+    overflow: hidden;
+    border-radius: 7px;
+}
+
+#filmes_populares .imagem_popular img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 7px;
+    transition: transform 0.25s;
+}
+
+#filmes_populares .btn_favorito {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    background: rgba(9, 6, 19, 0.65);
+    border: none;
+    border-radius: 50%;
+    color: var(--branco);
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+#filmes_populares .btn_favorito:hover {
+    background: rgba(9, 6, 19, 0.9);
+}
+
+#filmes_populares .btn_favorito.favoritado {
+    color: #ff3b81;
 }
 
 #filmes_populares h4 {
