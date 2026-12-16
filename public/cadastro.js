@@ -1,4 +1,3 @@
-
 const formulario = document.querySelector('#cadastro');
 
 formulario.addEventListener('submit', async function(event) {
@@ -9,8 +8,8 @@ formulario.addEventListener('submit', async function(event) {
         email: document.querySelector('#email').value.trim(),
         usuario: document.querySelector('#usuario').value.trim(),
         senha: document.querySelector('#senha').value,
-        confirmar_senha: document.querySelector('#confirmar-senha').value,
-        data_nascimento: document.querySelector('#data-nascimento').value
+        confirmar_senha: document.querySelector('#confirmar_senha').value,
+        data_nascimento: document.querySelector('#data_nascimento').value
     };
 
     try {
