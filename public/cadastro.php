@@ -97,7 +97,7 @@ $novo_usuario = [
     'email' => $email,
     'usuario' => $usuario,
     'senha' => $senha_criptografada,
-    'data_nascimento' => $data_nascimento
+    'data_nascimento' => $data_nascimento,
     'data_criacao' => date('Y-m-d H:i:s')
 ];
 

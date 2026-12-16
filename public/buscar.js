@@ -96,6 +96,16 @@ function mostrar_resultados(atores, filmes) {
             const card = document.createElement('div');
             card.classList.add('card_ator_busca');
 
+            card.addEventListener('click', function() {
+                sessionStorage.removeItem('filme_selecionado');
+
+                sessionStorage.setItem('ator_selecionado', JSON.stringify({
+                    id: ator.id
+                }));
+
+                window.location.href = 'detalhes.html';
+            });
+
             const imagem = document.createElement('img');
 
             if (ator.profile_path) {
@@ -134,11 +144,13 @@ function mostrar_resultados(atores, filmes) {
             card.classList.add('card_resultado_busca');
 
             card.addEventListener('click', function() {
-            sessionStorage.setItem('filme_selecionado', JSON.stringify({
-                id: filme.id
-            }));
+                sessionStorage.removeItem('ator_selecionado');
 
-            window.location.href = 'detalhes.html';
+                sessionStorage.setItem('filme_selecionado', JSON.stringify({
+                    id: filme.id
+                }));
+
+                window.location.href = 'detalhes.html';
         });
 
             const imagem = document.createElement('img');
