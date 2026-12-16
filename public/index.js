@@ -587,6 +587,11 @@ async function carregar_perfil() {
 
         const resultado = await resposta.json();
 
+        if (resposta.status === 401) {
+            window.location.href = 'cadastro.html';
+            return;
+        }
+
         if (!resposta.ok || !resultado.sucesso) {
             nome_perfil.textContent = 'Visitante';
             tempo_perfil.textContent = '';

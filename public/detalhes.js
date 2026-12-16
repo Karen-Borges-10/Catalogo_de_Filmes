@@ -44,7 +44,7 @@ async function carregar_detalhes(id) {
             consultarAPI(`/movie/${id}`),
             consultarAPI(`/movie/${id}/credits`)
         ]);
-
+        
         mostrar_detalhes(dados_filme, dados_elenco);
 
     } catch (erro) {
