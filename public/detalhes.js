@@ -1,24 +1,35 @@
+
 import { consultarAPI, URL_IMAGENS } from "./API.js";
 
 const conteudo = document.querySelector('#conteudo');
 
+const ator_salvo = sessionStorage.getItem('ator_selecionado');
 const filme_salvo = sessionStorage.getItem('filme_selecionado');
 
-if (!filme_salvo) {
-    conteudo.innerHTML = `
-        <p class="mensagem_erro">
-            Nenhum filme foi selecionado.
-        </p>
-    `;
-} else {
+if (ator_salvo) {
+    try {
+        const ator = JSON.parse(ator_salvo);
+        carregar_detalhes_ator(ator.id);
+    } catch (erro) {
+        console.error('Erro ao recuperar ator:', erro);
+        conteudo.textContent = 'Não foi possível identificar o ator.';
+    }
+
+} else if (filme_salvo) {
     try {
         const filme = JSON.parse(filme_salvo);
         carregar_detalhes(filme.id);
     } catch (erro) {
         console.error('Erro ao recuperar filme:', erro);
-
         conteudo.textContent = 'Não foi possível identificar o filme.';
     }
+
+} else {
+    conteudo.innerHTML = `
+        <p class="mensagem_erro">
+            Nenhum filme ou ator foi selecionado.
+        </p>
+    `;
 }
 
 async function carregar_detalhes(id) {
@@ -42,6 +53,32 @@ async function carregar_detalhes(id) {
         conteudo.innerHTML = `
             <p class="mensagem_erro">
                 Não foi possível carregar os detalhes deste filme.
+            </p>
+        `;
+    }
+}
+
+async function carregar_detalhes_ator(id) {
+    conteudo.innerHTML = `
+        <p class="mensagem_carregando">
+            Carregando informações do ator...
+        </p>
+    `;
+
+    try {
+        const [dados_ator, dados_filmes] = await Promise.all([
+            consultarAPI(`/person/${id}`),
+            consultarAPI(`/person/${id}/movie_credits`)
+        ]);
+
+        mostrar_detalhes_ator(dados_ator, dados_filmes);
+
+    } catch (erro) {
+        console.error('Erro ao carregar detalhes do ator:', erro);
+
+        conteudo.innerHTML = `
+            <p class="mensagem_erro">
+                Não foi possível carregar os detalhes deste ator.
             </p>
         `;
     }
@@ -125,11 +162,23 @@ function alternar_lista(nome_lista, filme) {
 }
 
 function abrir_detalhes_ator(id) {
+    sessionStorage.removeItem('filme_selecionado');
+
     sessionStorage.setItem('ator_selecionado', JSON.stringify({
         id: id
     }));
 
-    window.location.href = 'ator.html';
+    window.location.href = 'detalhes.html';
+}
+
+function abrir_detalhes_filme(id) {
+    sessionStorage.removeItem('ator_selecionado');
+
+    sessionStorage.setItem('filme_selecionado', JSON.stringify({
+        id: id
+    }));
+
+    window.location.href = 'detalhes.html';
 }
 
 function mostrar_detalhes(filme, elenco) {
@@ -297,18 +346,13 @@ function mostrar_detalhes(filme, elenco) {
 
     document.querySelectorAll('.card_elenco').forEach(card => {
         card.addEventListener('click', function() {
-            const id_ator = this.dataset.atorId;
-
-            abrir_detalhes_ator(id_ator);
+            abrir_detalhes_ator(this.dataset.atorId);
         });
 
         card.addEventListener('keydown', function(event) {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-
-                const id_ator = this.dataset.atorId;
-
-                abrir_detalhes_ator(id_ator);
+                abrir_detalhes_ator(this.dataset.atorId);
             }
         });
     });
@@ -329,4 +373,124 @@ function mostrar_detalhes(filme, elenco) {
         });
 
     atualizar_botoes(filme);
+}
+
+function mostrar_detalhes_ator(ator, filmes) {
+    const nome = escaparHTML(ator.name || 'Nome indisponível');
+
+    const foto = ator.profile_path
+        ? URL_IMAGENS + 'h632' + ator.profile_path
+        : 'foto_indisponivel.png';
+
+    const nascimento = ator.birthday
+        ? escaparHTML(ator.birthday.split('-').reverse().join('/'))
+        : 'Não informado';
+
+    const local_nascimento = escaparHTML(
+        ator.place_of_birth || 'Não informado'
+    );
+
+    const biografia = escaparHTML(
+        ator.biography || 'Biografia não disponível.'
+    );
+
+    const filmografia = (filmes.cast || [])
+        .sort((a, b) => {
+            return (b.release_date || '').localeCompare(a.release_date || '');
+        });
+
+    const lista_filmes = filmografia.length
+        ? filmografia.map(filme => {
+            const poster_filme = filme.poster_path
+                ? URL_IMAGENS + 'w185' + filme.poster_path
+                : 'foto_indisponivel.png';
+
+            return `
+                <article class="card_filmografia"
+                    data-filme-id="${filme.id}"
+                    role="button"
+                    tabindex="0">
+
+                    <img
+                        src="${poster_filme}"
+                        alt="Pôster de ${escaparHTML(filme.title)}"
+                        onerror="this.src='foto_indisponivel.png'"
+                    >
+
+                    <h4>${escaparHTML(filme.title)}</h4>
+
+                    <p>
+                        ${filme.release_date
+                            ? escaparHTML(filme.release_date.substring(0, 4))
+                            : 'Ano não informado'}
+                    </p>
+
+                    <span>
+                        ${escaparHTML(filme.character || 'Personagem não informado')}
+                    </span>
+                </article>
+            `;
+        }).join('')
+        : '<p>Filmografia não disponível.</p>';
+
+    conteudo.innerHTML = `
+        <section class="apresentacao_ator">
+
+            <div class="foto_ator">
+                <img
+                    src="${foto}"
+                    alt="Foto de ${nome}"
+                    onerror="this.src='foto_indisponivel.png'"
+                >
+            </div>
+
+            <div class="informacoes_ator">
+
+                <span class="identificacao">DETALHES DO ATOR</span>
+
+                <h2>${nome}</h2>
+
+                <div class="dados_ator">
+                    <p>
+                        <strong>Data de nascimento:</strong>
+                        ${nascimento}
+                    </p>
+
+                    <p>
+                        <strong>Local de nascimento:</strong>
+                        ${local_nascimento}
+                    </p>
+                </div>
+
+                <h3>Biografia</h3>
+
+                <p class="biografia_ator">
+                    ${biografia}
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="secao_filmografia">
+            <h2>Filmes em que participou</h2>
+
+            <div class="grade_filmografia">
+                ${lista_filmes}
+            </div>
+        </section>
+    `;
+
+    document.querySelectorAll('.card_filmografia').forEach(card => {
+        card.addEventListener('click', function() {
+            abrir_detalhes_filme(this.dataset.filmeId);
+        });
+
+        card.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                abrir_detalhes_filme(this.dataset.filmeId);
+            }
+        });
+    });
 }

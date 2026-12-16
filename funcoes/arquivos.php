@@ -1,5 +1,5 @@
 <?php
-    //Lê os registros de um arquivo JSON e retorna os dados em formato de array.
+
     function ler_registros(string $caminho): array {
         if(!file_exists($caminho)){
             return [];
@@ -20,7 +20,6 @@
         return $registros;
     }
 
-    //Salva os registros em um arquivo JSON.
     function salvar_registros(string $caminho, array $registros): bool {
         $dados_json = json_encode(
             $registros,

@@ -109,6 +109,7 @@ function criar_cards_recomendacoes(filmes) {
         card.append(area_imagem, titulo, avaliacao);
 
         card.addEventListener('click', function() {
+            sessionStorage.removeItem('ator_selecionado');
 
             sessionStorage.setItem('filme_selecionado', JSON.stringify({
                 id: filme.id
@@ -116,6 +117,26 @@ function criar_cards_recomendacoes(filmes) {
 
             window.location.href = 'detalhes.html';
 
+        });
+
+                card.addEventListener('click', function(){
+            sessionStorage.removeItem('ator_selecionado');
+
+            sessionStorage.setItem('filme_selecionado', JSON.stringify({
+                id: filme.id
+            }));
+
+            window.location.href = 'detalhes.html';
+        });
+
+        card.addEventListener('click', function() {
+            sessionStorage.removeItem('filme_selecionado');
+
+            sessionStorage.setItem('ator_selecionado', JSON.stringify({
+                id: ator.id
+            }));
+
+            window.location.href = 'detalhes.html';
         });
         
         lista_recomendacoes.appendChild(card);

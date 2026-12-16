@@ -1,9 +1,7 @@
-
 <?php
 
 require_once __DIR__ . '/arquivos.php';
 
-// Busca usuário pelo e-mail ou nome de usuário.
 function buscar_usuario_por_email_ou_usuario(string $identificador): ?array {
 
     $arquivo = dirname(__DIR__) . '/storage/usuarios.json';
@@ -23,7 +21,6 @@ function buscar_usuario_por_email_ou_usuario(string $identificador): ?array {
     return null;
 }
 
-// Inicia a sessão do usuário.
 function iniciar_sessao_usuario(array $usuario): void {
 
     session_regenerate_id(true);
@@ -34,13 +31,11 @@ function iniciar_sessao_usuario(array $usuario): void {
     ];
 }
 
-// Verifica se existe usuário autenticado.
 function usuario_autenticado(): bool {
 
     return isset($_SESSION['usuario']);
 }
 
-// Exige que o usuário esteja autenticado.
 function exigir_login(): void {
 
     if (!usuario_autenticado()) {
@@ -49,7 +44,6 @@ function exigir_login(): void {
     }
 }
 
-// Busca usuário pelo ID.
 function buscar_usuario_por_id(string $id): ?array {
 
     $arquivo = dirname(__DIR__) . '/storage/usuarios.json';
@@ -66,7 +60,6 @@ function buscar_usuario_por_id(string $id): ?array {
     return null;
 }
 
-// Encerra a sessão do usuário.
 function encerrar_sessao_usuario(): void {
 
     if (session_status() === PHP_SESSION_ACTIVE) {

@@ -1,9 +1,7 @@
-
 <?php
 
 declare(strict_types=1);
 
-// Inicializa a sessão do usuário.
 if (session_status() !== PHP_SESSION_ACTIVE) {
 
     ini_set('session.use_strict_mode', '1');
@@ -18,7 +16,6 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     ]);
 }
 
-// Carrega as funções necessárias.
 require_once __DIR__ . '/../funcoes/arquivos.php';
 require_once __DIR__ . '/../funcoes/autenticacao.php';
 

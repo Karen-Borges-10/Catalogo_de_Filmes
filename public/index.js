@@ -9,8 +9,20 @@ let filmes = [];
 let indice_atual = 0;
 
 function abrir_detalhes(filme){
+    sessionStorage.removeItem('ator_selecionado');
+
     sessionStorage.setItem('filme_selecionado', JSON.stringify({
         id: filme.id
+    }));
+
+    window.location.href = 'detalhes.html';
+}
+
+function abrir_detalhes_ator(ator){
+    sessionStorage.removeItem('filme_selecionado');
+
+    sessionStorage.setItem('ator_selecionado', JSON.stringify({
+        id: ator.id
     }));
 
     window.location.href = 'detalhes.html';
@@ -65,6 +77,8 @@ function criar_slides(){
 
         banner.addEventListener('click', function(){
             abrir_detalhes(filme);
+            abrir_detalhes_ator(ator);
+
         });
 
         slides.appendChild(banner);
@@ -270,6 +284,7 @@ function criar_catalogo(lancamentos){
 
        card.addEventListener('click', function(){
             abrir_detalhes(filme);
+            abrir_detalhes_ator(ator);
         }); 
 
         lista_filmes.appendChild(card);
@@ -344,6 +359,7 @@ function criar_cards_recomendacao(filmes){
 
         card.addEventListener('click', function(){
             abrir_detalhes(filme);
+            abrir_detalhes_ator(ator);
         });
 
         filme_genero.appendChild(card);
@@ -466,6 +482,7 @@ function criar_lista_assistidos(assistidos){
 
         card.addEventListener('click', function(){
             abrir_detalhes(filme);
+            abrir_detalhes_ator(ator);
         });
 
         lista_assistidos.appendChild(card);
@@ -535,6 +552,7 @@ function criar_lista_populares(populares){
 
         card.addEventListener('click', function(){
             abrir_detalhes(filme);
+            abrir_detalhes_ator(ator);
         });
 
 
@@ -557,3 +575,39 @@ anterior3.addEventListener('click', function(){
 });
 
 buscar_filmes_populares();
+
+async function carregar_perfil() {
+
+    const nome_perfil = document.querySelector('#nome_perfil');
+    const tempo_perfil = document.querySelector('#tempo_perfil');
+
+    try {
+
+        const resposta = await fetch('perfil.php');
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok || !resultado.sucesso) {
+            nome_perfil.textContent = 'Visitante';
+            tempo_perfil.textContent = '';
+            return;
+        }
+
+        nome_perfil.textContent = resultado.nome;
+
+        tempo_perfil.textContent =
+            resultado.ano_criacao !== 'Não informado'
+                ? 'Membro desde ' + resultado.ano_criacao
+                : 'Data de criação não informada';
+
+    } catch (erro) {
+
+        console.error('Erro ao carregar perfil:', erro);
+
+        nome_perfil.textContent = 'Visitante';
+        tempo_perfil.textContent = '';
+
+    }
+}
+
+carregar_perfil();
