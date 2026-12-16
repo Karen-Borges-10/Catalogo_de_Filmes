@@ -1,3 +1,4 @@
+
 import { URL_IMAGENS } from "./API.js";
 
 const lista_assistidos = document.querySelector('#lista_assistidos');
@@ -73,6 +74,7 @@ function criar_lista_assistidos(assistidos){
         let icone = document.createElement('i');
         icone.classList.add('fi', 'fi-rr-trash');
         botao_remover.appendChild(icone);
+
         botao_remover.addEventListener('click', function(event){
             event.stopPropagation();
             remover_filme(filme.id);
@@ -94,29 +96,9 @@ function criar_lista_assistidos(assistidos){
 
         card.addEventListener('click', function(){
             sessionStorage.removeItem('ator_selecionado');
-            
-            sessionStorage.setItem('filme_selecionado', JSON.stringify({
-                id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-                card.addEventListener('click', function(){
-            sessionStorage.removeItem('ator_selecionado');
 
             sessionStorage.setItem('filme_selecionado', JSON.stringify({
                 id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-        card.addEventListener('click', function() {
-            sessionStorage.removeItem('filme_selecionado');
-
-            sessionStorage.setItem('ator_selecionado', JSON.stringify({
-                id: ator.id
             }));
 
             window.location.href = 'detalhes.html';

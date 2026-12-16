@@ -1,3 +1,4 @@
+
 import { URL_IMAGENS } from "./API.js";
 
 const lista_assistir = document.querySelector('#lista_assistir');
@@ -86,16 +87,6 @@ function carregar_filmes(){
 
             sessionStorage.setItem('filme_selecionado', JSON.stringify({
                 id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-        card.addEventListener('click', function() {
-            sessionStorage.removeItem('filme_selecionado');
-
-            sessionStorage.setItem('ator_selecionado', JSON.stringify({
-                id: ator.id
             }));
 
             window.location.href = 'detalhes.html';

@@ -69,6 +69,7 @@ function criar_botao_favorito(filme) {
         localStorage.setItem('filmes_favoritos', JSON.stringify(favoritos));
 
         atualizar_coracoes();
+        window.dispatchEvent(new Event('listasAtualizadas'));
     });
 
     return favorito;
@@ -104,7 +105,7 @@ function criar_cards_recomendacoes(filmes) {
 
         const avaliacao = document.createElement('p');
         avaliacao.classList.add('avaliacao_recomendacao');
-        avaliacao.textContent = '★ ' + filme.vote_average.toFixed(1);
+        avaliacao.textContent = '★ ' + Number(filme.vote_average || 0).toFixed(1);
 
         card.append(area_imagem, titulo, avaliacao);
 
@@ -116,29 +117,8 @@ function criar_cards_recomendacoes(filmes) {
             }));
 
             window.location.href = 'detalhes.html';
-
         });
 
-                card.addEventListener('click', function(){
-            sessionStorage.removeItem('ator_selecionado');
-
-            sessionStorage.setItem('filme_selecionado', JSON.stringify({
-                id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-        card.addEventListener('click', function() {
-            sessionStorage.removeItem('filme_selecionado');
-
-            sessionStorage.setItem('ator_selecionado', JSON.stringify({
-                id: ator.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-        
         lista_recomendacoes.appendChild(card);
     });
 

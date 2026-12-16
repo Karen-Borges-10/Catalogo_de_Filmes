@@ -1,7 +1,6 @@
 
 const lista_favorito = document.querySelector('#lista_favorito');
 
-// Recupera os filmes favoritos
 function recuperar_favoritos(){
 
     return JSON.parse(
@@ -9,7 +8,6 @@ function recuperar_favoritos(){
     ) || [];
 }
 
-// Exibe uma mensagem quando não existem favoritos
 function mostrar_favoritos_vazios(){
 
     lista_favorito.innerHTML = '';
@@ -32,7 +30,6 @@ function mostrar_favoritos_vazios(){
     lista_favorito.appendChild(mensagem);
 }
 
-// Cria os cards dos filmes favoritos
 function criar_lista_favoritos(favoritos){
 
     lista_favorito.innerHTML = '';
@@ -47,7 +44,6 @@ function criar_lista_favoritos(favoritos){
 
         area_imagem.classList.add('imagem_favorito');
 
-        // Exibe o pôster
         if(filme.poster_path){
 
             let imagem = document.createElement('img');
@@ -62,7 +58,6 @@ function criar_lista_favoritos(favoritos){
             area_imagem.appendChild(imagem);
         }
 
-        // Cria o botão de remover dos favoritos
         let favorito = document.createElement('button');
 
         favorito.type = 'button';
@@ -88,7 +83,6 @@ function criar_lista_favoritos(favoritos){
 
         area_imagem.appendChild(favorito);
 
-        // Título do filme
         let titulo = document.createElement('h4');
 
         titulo.classList.add('titulo_favorito');
@@ -104,48 +98,9 @@ function criar_lista_favoritos(favoritos){
 
         card.addEventListener('click', function(){
             sessionStorage.removeItem('ator_selecionado');
-            sessionStorage.setItem('filme_selecionado', JSON.stringify({
-                id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-                card.addEventListener('click', function(){
-            sessionStorage.removeItem('ator_selecionado');
 
             sessionStorage.setItem('filme_selecionado', JSON.stringify({
                 id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-        card.addEventListener('click', function() {
-            sessionStorage.removeItem('filme_selecionado');
-
-            sessionStorage.setItem('ator_selecionado', JSON.stringify({
-                id: ator.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-                card.addEventListener('click', function(){
-            sessionStorage.removeItem('ator_selecionado');
-
-            sessionStorage.setItem('filme_selecionado', JSON.stringify({
-                id: filme.id
-            }));
-
-            window.location.href = 'detalhes.html';
-        });
-
-        card.addEventListener('click', function() {
-            sessionStorage.removeItem('filme_selecionado');
-
-            sessionStorage.setItem('ator_selecionado', JSON.stringify({
-                id: ator.id
             }));
 
             window.location.href = 'detalhes.html';
@@ -155,7 +110,6 @@ function criar_lista_favoritos(favoritos){
     });
 }
 
-// Remove um filme dos favoritos
 function remover_favorito(id_filme){
 
     let favoritos = recuperar_favoritos();
@@ -175,7 +129,6 @@ function remover_favorito(id_filme){
     carregar_favoritos();
 }
 
-// Carrega os favoritos na página
 function carregar_favoritos(){
 
     let favoritos = recuperar_favoritos();
@@ -190,5 +143,4 @@ function carregar_favoritos(){
     criar_lista_favoritos(favoritos);
 }
 
-// Inicia a página
 carregar_favoritos();
